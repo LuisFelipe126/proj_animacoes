@@ -1,0 +1,94 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.botao{
+    background-color: blueviolet;
+    padding: 10px;
+    width: 300px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition-property: background-color;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-in-out;
+}
+.botao:hover{
+    background-color: blue;
+    transform: scale(1.1);
+    transition: 0.4s;
+}
+.botao:active{
+    transform: scale(0.9);
+    transition: 0.2s;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+@keyframes exemplo {
+    0%{
+        background-color: blueviolet;
+        transform: scale(1);
+    }
+    50%{
+        background-color: blue;
+        transform: scale(1.1);
+    }
+    100%{
+        background-color: blueviolet;
+        transform: scale(1);
+        transition: 0.2s;
+    }
+}
+
+.carregando{
+    width: 100px;
+    height: 100px;
+    border: 5px solid #e0e0e0;
+    border-top-color: blue;
+    border-bottom-color: red;
+    border-left-color: rgb(0, 201, 0);
+    border-right-color: yellow;
+    margin: 50px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    animation: carregando 0.7s infinite;
+}
+@keyframes carregando {
+    from{
+        transform: rotateZ(0deg);
+    }
+    to{
+        transform: rotateZ(360deg);
+    }
+}
+
+.personagem{
+    width: calc(1248px/6);
+    height: 208px;
+    background-image: url('../img/sprite_menina.png');
+    animation: andar 600ms steps(6) infinite, mover 1.5s linear forwards infinite;
+    filter:drop-shadow(20px 3px 3px rgb(126, 121, 121));
+}
+@keyframes andar {
+    from{
+        background-position: 0px;
+    }
+    to{
+        background-position: -1248px;
+    }
+}
+@keyframes mover {
+    from{
+        transform: translateX(0px);
+    }
+    to{
+        transform: translateX(25vw);
+    }
+}
